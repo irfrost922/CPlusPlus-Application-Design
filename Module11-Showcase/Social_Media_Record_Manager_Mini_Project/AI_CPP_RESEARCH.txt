@@ -1,0 +1,59 @@
+AI SYSTEM RESEARCH AND C++ PERFORMANCE FEATURE
+
+AI system researched: TensorFlow
+
+TensorFlow is an open-source machine-learning platform originally developed
+by the Google Brain team. It allows developers to construct and execute
+computational graphs for tasks such as neural-network training and inference.
+TensorFlow officially provides both Python and C++ APIs. Its C++ Session API
+can load and execute a graph, while its runtime infrastructure manages work
+such as tensor operations, kernels, devices, and CPU or GPU execution.
+
+WHAT C++ CONTRIBUTES TO TENSORFLOW
+
+C++ provides a compiled, high-performance foundation for executing expensive
+machine-learning operations. It gives TensorFlow direct control over memory,
+threads, hardware devices, and optimized CPU/GPU kernels. A developer may use
+Python to describe a model conveniently while TensorFlow's lower-level runtime
+performs the computationally intensive work efficiently. TensorFlow also
+offers a C++ API for applications that need direct integration with a compiled
+system or lower runtime overhead.
+
+PERFORMANCE FEATURE ADDED TO THIS APPLICATION
+
+The Social Media Record Manager now includes menu option 9, "Fast Dataset
+Summary." RecordManager::displayFastSummary() scans the dynamically allocated
+record array and calculates:
+
+  * the total and average daily usage,
+  * the participant with the highest daily usage, and
+  * the most common social-media platform.
+
+The main calculations are performed during one traversal of the records.
+Platform totals are stored in an unordered_map, whose insert and lookup
+operations are O(1) on average. Therefore, the complete summary takes O(n)
+time, where n is the number of records, and O(p) additional memory, where p is
+the number of different platforms.
+
+WHY C++ WOULD MATTER AT A LARGER SCALE
+
+With only a few records, nearly any approach would appear fast. If the
+application grew to millions of records, C++ would make the repeated numeric
+calculations, searches, and array traversal more predictable and efficient.
+The records are stored contiguously in a dynamically allocated array, which
+also supports cache-friendly sequential processing. The existing binary
+search finds a participant in O(log n) time instead of checking every record.
+
+OFFICIAL SOURCES
+
+TensorFlow repository:
+https://github.com/tensorflow/tensorflow
+
+TensorFlow C++ API reference:
+https://www.tensorflow.org/api_docs/cc
+
+TensorFlow C++ Session API example:
+https://github.com/tensorflow/tensorflow/blob/master/tensorflow/core/public/README.md
+
+TensorFlow Runtime repository:
+https://github.com/tensorflow/runtime

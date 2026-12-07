@@ -1,0 +1,81 @@
+SOCIAL MEDIA RECORD MANAGER - MODULES AND CHECKLIST
+
+PROJECT PURPOSE
+
+This mini C++ application loads social-media usage records, stores them in
+sorted order, lets users search and summarize the data, and protects editing
+features with Admin and Regular User roles.
+
+SOURCE MODULES
+
+main.cpp
+  Displays the menu, creates the active user role, routes menu choices through
+  a switch statement, and coordinates the other modules.
+
+DatasetRecord.h / DatasetRecord.cpp
+  Defines the DatasetRecord class. Each object stores a participant ID,
+  primary platform, and average daily usage hours using private data members.
+
+RecordManager.h / RecordManager.cpp
+  Owns the dynamically allocated record array. It loads and saves records,
+  keeps records sorted, performs binary search, calculates averages, and
+  generates the fast dataset summary.
+
+User.h / User.cpp
+  Defines the abstract User class and the Admin and RegularUser subclasses.
+  The canModifyRecords() virtual function controls access to add, delete, and
+  save actions.
+
+Validation.h / Validation.cpp
+  Provides reusable validation functions for menu choices, usernames,
+  participant IDs, platform names, and daily-hour values. Invalid input
+  produces a useful message and a new prompt.
+
+records.txt
+  Stores persistent application data in a pipe-delimited text format:
+  participant ID | daily hours | primary platform.
+
+MINI-PROJECT CHECKLIST
+
+[1] Menu
+    main.cpp displays ten numbered options in a repeating loop.
+
+[2] Functions
+    The program uses separate functions and class member functions for input,
+    display, search, calculations, file operations, and validation.
+
+[3] Data storage
+    RecordManager stores DatasetRecord objects in a dynamically allocated
+    array and reads or writes records.txt.
+
+[4] Input validation
+    Validation.cpp rejects blank values, malformed IDs, invalid menu choices,
+    nonnumeric hours, negative hours, and values greater than 24.
+
+[5] Search
+    RecordManager::binarySearch() searches the sorted array by participant ID
+    in O(log n) time.
+
+[6] User roles or permissions
+    Admin users may add, delete, and save. Regular users have read-only access
+    to display, search, calculations, and summaries.
+
+[7] Original feature
+    RecordManager::displayFastSummary() calculates the average usage,
+    highest-usage participant, and most common platform with one primary
+    O(n) pass through the record array.
+
+ADDITIONAL C++ TOPICS
+
+The project also demonstrates classes, inheritance, polymorphism, strings,
+pointers, dynamic memory, arrays, destructors, file I/O, exception handling,
+and unordered_map.
+
+COMPILE
+
+g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp DatasetRecord.cpp \
+    RecordManager.cpp User.cpp Validation.cpp -o record_manager
+
+RUN
+
+./record_manager records.txt
